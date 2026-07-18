@@ -8,6 +8,13 @@
             "type": "java",
             "name": "Solution",
             "request": "launch",
+            "mainClass": "codility.SieveOfEratosthenes.CountSemiPrimes.Solution",
+            "projectName": "algorithms-and-samples_b531f1d6"
+        },
+        {
+            "type": "java",
+            "name": "Solution",
+            "request": "launch",
             "mainClass": "Solution",
             "projectName": "algorithms-and-samples_b531f1d6"
         },
@@ -21,8 +28,7 @@
             "type": "java",
             "name": "CountNonDivisible",
             "request": "launch",
-            "mainClass": "algorithms_and_samples.codility.SieveOfEratosthenes.CountNonDivisible.Solution",
-            // "projectName": "algorithms-and-samples",
+            "mainClass": "algorithms_and_samples.codility.SieveOfEratosthenes.CountNonDivisible.Solution"
         }
     ]
 }
