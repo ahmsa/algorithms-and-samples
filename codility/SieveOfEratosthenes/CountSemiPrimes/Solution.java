@@ -37,7 +37,6 @@ M is an integer within the range [1..30,000];
 each element of arrays P and Q is an integer within the range [1..N];
 P[i] ≤ Q[i].
 */
-import java.util.Arrays;
 import java.util.*;
 
 public class Solution {
@@ -57,7 +56,7 @@ public class Solution {
     List<Integer> getPrimes(int N){
         List<Integer> primes = new ArrayList<Integer>();
 
-        primes.add(1);
+        // primes.add(1);
 
         int sqrRt = (int)Math.sqrt(N) + 2;
 
@@ -67,7 +66,7 @@ public class Solution {
         for(int i = 2; i < isPrime.length; i++){
             if(isPrime[i]){
                 primes.add(i);
-                for(int j = i + i; j <= isPrime.length; j = j + i){
+                for(int j = i + i; j < isPrime.length; j = j + i){
                     if(j >= isPrime.length){
                         continue;
                     }
@@ -82,13 +81,13 @@ public class Solution {
     boolean[] getSemiPrimes(List<Integer> primes, int N){
         boolean[] semiPrimes = new boolean[N + 1];
         Arrays.fill(semiPrimes, false);    
-        for(int i = 1; i < primes.size(); i++){
+        for(int i = 0; i < primes.size(); i++){
             for(int j = i; j < primes.size(); j++){
-                int y = primes.get(i) * primes.get(j);
+                long y = (long)primes.get(i) * primes.get(j);
                 if(y >= semiPrimes.length){
                     break;
                 }
-                semiPrimes[y] = true;
+                semiPrimes[(int)y] = true;
             }
         }
         return semiPrimes;
@@ -125,7 +124,7 @@ public class Solution {
     }
 
     void log(String str){
-        System.out.println(str);
+        // System.out.println(str);
     }
 
     String toString(int[] nums){
