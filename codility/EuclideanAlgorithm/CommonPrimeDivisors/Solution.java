@@ -79,6 +79,16 @@ class Solution {
                 new int[]{2, 6, 14, 30},
                 new int[]{3, 15, 21, 42},
                 0);
+
+        // Test 7: Failing case exposing premature termination on x == iGcd (Expected: 0)
+        // 6 = 2 * 3, 2 = 2 -> {2, 3} vs {2} (no)
+        // On first call (x = 6, iGcd = 2): aDiv = 3, innerGcd = gcd(3, 2) = 1 -> returns false
+        // With (12, 2): 12 = 2^2 * 3, 2 = 2 -> {2, 3} vs {2} (no)
+        // On first call (x = 12, iGcd = 2): aDiv = 6, innerGcd = gcd(6, 2) = 2 -> recurses with (2, 2) -> hits x == iGcd and falsely returns true!
+        runTest(sol, 7,
+                new int[]{12},
+                new int[]{2},
+                0);
     }
 
     private static void runTest(Solution sol, int testId, int[] A, int[] B, int expected) {
@@ -97,38 +107,48 @@ class Solution {
     }
 
     public int solution(int[] A, int[] B) {
-        int samePrimeCnt = 0;
-        for(int i = 0; i < A.length; i++){
-            if(isSamePrimes(A[i], B[i])){
-                samePrimeCnt++;
+        try{
+            int samePrimeCnt = 0;
+            for(int i = 0; i < A.length; i++){
+                if(isSamePrimes(A[i], B[i])){
+                    samePrimeCnt++;
+                }
             }
-        }
 
-        return samePrimeCnt;
+            return samePrimeCnt;
+        } catch(Exception e){
+            System.out.println("Error: " + e.getMessage());
+            return -1;
+        }
     }
 
     public boolean isSamePrimes(int a, int b){
-        try {
-            if(a == b ){
-                return true;
-            }
+        if(a == b ){
+            return true;
+        }
 
-            if(a == 1 || b == 1){
-                
-            }
+        int iGcd = gcd(a, b);
 
-            int iGcd = gcd(a, b);
-
-            if(iGcd == 1){
-                return false;
-            }
-
-            return (isSamePrimes(a, b/iGcd) && isSamePrimes(a/iGcd, b));
-
-        } catch (Exception e) {
-            System.out.println("error: " + e.getMessage());
-            e.printStackTrace();
+        if(iGcd == 1){
             return false;
         }
+
+        return (isSamePrimesRecursive(a, iGcd) && isSamePrimesRecursive(b, iGcd));
+    }
+
+    public boolean isSamePrimesRecursive(int x, int iGcd){
+        if(x == 1){
+            return true;
+        }
+
+        int aDiv = x / iGcd;
+
+        int innerGcd = gcd(aDiv, iGcd);
+
+        if(innerGcd == 1){
+            return false;
+        }
+
+        return isSamePrimesRecursive(aDiv, iGcd);
     }
 }
