@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 /*
 A prime is a positive integer X that has exactly two distinct divisors: 1 and X. The first few prime integers are 2, 3, 5, 7, 11 and 13.
 
@@ -30,6 +28,9 @@ Write an efficient algorithm for the following assumptions:
 Z is an integer within the range [1..100,000];
 each element of arrays A and B is an integer within the range [1..2,147,483,647].
 */
+
+import java.lang.*;
+import java.util.*;
 
 class Solution {
     public static void main(String[] args) {
@@ -89,6 +90,16 @@ class Solution {
                 new int[]{12},
                 new int[]{2},
                 0);
+
+        // Test 8: Failing case exposing premature termination on x == iGcd (Expected: 0)
+        // 6 = 2 * 3, 2 = 2 -> {2, 3} vs {2} (no)
+        // On first call (x = 6, iGcd = 2): aDiv = 3, innerGcd = gcd(3, 2) = 1 -> returns false
+        // With (12, 2): 12 = 2^2 * 3, 2 = 2 -> {2, 3} vs {2} (no)
+        // On first call (x = 12, iGcd = 2): aDiv = 6, innerGcd = gcd(6, 2) = 2 -> recurses with (2, 2) -> hits x == iGcd and falsely returns true!
+        runTest(sol, 8,
+                new int[]{15},
+                new int[]{75},
+                1);
     }
 
     private static void runTest(Solution sol, int testId, int[] A, int[] B, int expected) {
@@ -133,22 +144,24 @@ class Solution {
             return false;
         }
 
-        return (isSamePrimesRecursive(a, iGcd) && isSamePrimesRecursive(b, iGcd));
-    }
-
-    public boolean isSamePrimesRecursive(int x, int iGcd){
-        if(x == 1){
-            return true;
+        int x = a / iGcd;
+        while(x > 1){
+            int g = gcd(iGcd, x);
+            if(g == 1){
+                return false;
+            }
+            x = x / g;
         }
 
-        int aDiv = x / iGcd;
-
-        int innerGcd = gcd(aDiv, iGcd);
-
-        if(innerGcd == 1){
-            return false;
+        x = b / iGcd;
+        while(x > 1){
+            int g = gcd(iGcd, x);
+            if(g == 1){
+                return false;
+            }
+            x = x / g;
         }
 
-        return isSamePrimesRecursive(aDiv, iGcd);
+        return  true;
     }
 }

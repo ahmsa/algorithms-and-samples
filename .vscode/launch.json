@@ -9,20 +9,6 @@
             "name": "Solution",
             "request": "launch",
             "mainClass": "Solution",
-            "projectName": "algorithms-and-samples_58161c0c"
-        },
-        {
-            "type": "java",
-            "name": "Solution",
-            "request": "launch",
-            "mainClass": "codility.SieveOfEratosthenes.CountSemiPrimes.Solution",
-            "projectName": "algorithms-and-samples_b531f1d6"
-        },
-        {
-            "type": "java",
-            "name": "Solution",
-            "request": "launch",
-            "mainClass": "Solution",
             "projectName": "algorithms-and-samples_b531f1d6"
         },
         {
