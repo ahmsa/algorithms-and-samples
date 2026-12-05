@@ -29,7 +29,6 @@ Z is an integer within the range [1..100,000];
 each element of arrays A and B is an integer within the range [1..2,147,483,647].
 */
 
-import java.lang.*;
 import java.util.*;
 
 class Solution {
@@ -109,59 +108,64 @@ class Solution {
                 testId, status, expected, actual, Arrays.toString(A), Arrays.toString(B));
     }
 
-    public static int gcd(int a, int b) {
-        if (b == 0) {
-            return Math.abs(a);
-        }
-
-        return gcd(b, a % b);
-    }
-
     public int solution(int[] A, int[] B) {
-        try{
-            int samePrimeCnt = 0;
+        try {
+            int matchCntr = 0;
             for(int i = 0; i < A.length; i++){
-                if(isSamePrimes(A[i], B[i])){
-                    samePrimeCnt++;
+                if(doTheySharePrimes(A[i], B[i])){
+                    matchCntr++;
                 }
             }
-
-            return samePrimeCnt;
-        } catch(Exception e){
+            return matchCntr;
+        } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
             return -1;
         }
     }
 
-    public boolean isSamePrimes(int a, int b){
-        if(a == b ){
+    boolean doTheySharePrimes(int a, int b){
+        if(a == b){
             return true;
         }
 
-        int iGcd = gcd(a, b);
-
-        if(iGcd == 1){
+        if(a == 0 || b == 0){
             return false;
         }
 
-        int x = a / iGcd;
-        while(x > 1){
-            int g = gcd(iGcd, x);
-            if(g == 1){
-                return false;
-            }
-            x = x / g;
+        int gcd = getGcd(a, b);
+
+        if(gcd == 1){
+            return false;
         }
 
-        x = b / iGcd;
-        while(x > 1){
-            int g = gcd(iGcd, x);
-            if(g == 1){
-                return false;
+        int aDiv = a / gcd;
+
+        while(aDiv > 1){
+            int aGcd = getGcd(aDiv, gcd);
+            if(aGcd == 1){
+                return  false;
             }
-            x = x / g;
+            aDiv = aDiv / aGcd;
         }
 
-        return  true;
+        aDiv = b / gcd;
+
+        while(aDiv > 1){
+            int aGcd = getGcd(aDiv, gcd);
+            if(aGcd == 1){
+                return  false;
+            }
+            aDiv = aDiv / aGcd;
+        }
+
+        return true;
+    }
+
+    int getGcd(int a, int b){
+        if(b == 0){
+            return Math.abs(a);
+        }
+
+        return getGcd(b, a % b);
     }
 }
